@@ -1,0 +1,15 @@
+{
+  "_note": "Indicative price shown while designing, and contact details for quote requests. ALL PRICE VALUES ARE GUESSES: replace them with real ones. Price per metre = ((blockMaterial + cuttingPerBlock) / metres of cornice from one block + finishPerM + (LED only) ledExtraPerM) * markup, rounded up to roundTo. The phone line in the request is hidden while contact.phone is empty. The piece count per wall (round up each wall to whole pieces) is provisional until the workshop confirms the spare length for corner cuts.",
+  "showPrice": true,
+  "currency": "€",
+  "blockMaterial": 25,
+  "cuttingPerBlock": 8,
+  "finishPerM": 6,
+  "ledExtraPerM": 3,
+  "markup": 1.5,
+  "roundTo": 0.5,
+  "contact": {
+    "email": "",
+    "phone": ""
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_note": "Production limits (guessed values, adjust freely). All values in millimetres.",
+  "heightMm": {
+    "min": 30,
+    "max": 300
+  },
+  "depthMm": {
+    "min": 30,
+    "max": 300
+  },
+  "minThicknessMm": 5,
+  "minDetailMm": 3,
+  "minGlueWallMm": 20,
+  "minGlueCeilingMm": 20,
+  "ledGapMm": {
+    "min": 30,
+    "max": 150
+  },
+  "minLedChannelMm": 15,
+  "pieceLengthMm": 2000
+}
