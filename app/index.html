@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Karnīžu dizainers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23161513%22/%3E%3Cpath d=%22M7 5v22M7 5h20M7 21c6 0 6-5 10-5s4-7 10-7%22 fill=%22none%22 stroke=%22%23eae0d5%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <script src="vendor/clipper.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a id="backLink" class="back-link" href="../" target="_top" hidden><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span></span></a>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v26M5 3h24"/><path d="M5 25c7 0 7-7 12-7s5-10 12-10" class="p"/></svg>
+      <div class="brand-txt"><span id="brandName" class="brand-name"></span><span id="brandSub" class="brand-sub"></span></div>
+    </div>
+    <nav class="steps" id="steps"></nav>
+    <div class="top-actions">
+      <button id="btnUndo" class="tb-icon"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button id="btnRedo" class="tb-icon"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <button id="btnMenu" class="tb-icon" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+      <button id="btnDone" class="tb-done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></button>
+    </div>
+  </header>
+  <nav class="steps-bar" id="stepsBar"></nav>
+  <div class="menu" id="menu" role="menu" hidden></div>
+
+  <div class="main" id="viewForma">
+    <div class="view-switch" id="viewSwitch">
+      <div class="seg2" role="tablist"><button id="tab2d" class="on" role="tab"></button><button id="tab3d" role="tab"></button></div>
+      <button class="chip-check" id="chipPhone" hidden></button>
+      <button class="sq light" id="btnFullPhone"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+
+    <aside class="side-wrap" id="sideWrap"><div class="side" id="side"></div></aside>
+    <aside class="mount-wrap" id="mountWrap"></aside>
+
+    <section class="pane pane-2d" id="pane2d">
+      <div class="pane-head" id="head2d">
+        <div class="ph-title"><h2 id="title2d"></h2><span class="pane-hint" id="hint2d"></span></div>
+        <div class="ph-expert" id="expertHead" hidden>
+          <label class="switch-lbl"><button class="switch" id="mfgSwitch" role="switch" aria-checked="false"><span class="knob"></span></button><span id="mfgLabel"></span></label>
+          <label class="cmp-sel"><span id="cmpLabel"></span><select id="cmpSelect"></select></label>
+        </div>
+        <button class="chip-check" id="chip2d" hidden></button>
+        <div class="zoom">
+          <button id="btnRef" class="sq ref-btn" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button>
+          <button id="btnZoomOut" class="sq"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+          <button id="btnZoomIn" class="sq"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+          <button id="btnFit" class="sq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></button>
+          <button id="btnFull2d" class="sq"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <div class="editor-wrap">
+        <div class="ex-tools" id="exTools" hidden></div>
+        <div class="editor-host" id="editorHost"></div>
+        <div class="check-pop" id="checkPop" hidden></div>
+        <div class="mfg-legend" id="mfgLegend" hidden></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="pane pane-3d" id="pane3d">
+      <div class="pane-head">
+        <div class="ph-title"><h2 id="title3d"></h2><span class="pane-hint" id="hint3d"></span></div>
+        <button class="sq" id="btnFull3d"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <div class="scene-bar seg4" id="scenePick"></div>
+      <div class="view3d-host" id="view3dHost"></div>
+      <div class="mount-host" id="mountHost"></div>
+      <div class="controls3d" id="controls3d"></div>
+    </section>
+
+    <section class="pane check-pane" id="checkPane" hidden></section>
+  </div>
+
+  <section class="page" id="viewStart" hidden></section>
+  <section class="page" id="viewRoom" hidden></section>
+  <section class="page" id="viewSummary" hidden></section>
+
+  <div class="phone-next" id="phoneNext"></div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="overlay" id="modal" hidden></div>
+</body>
+</html>

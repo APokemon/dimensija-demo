@@ -1,0 +1,15 @@
+{
+  "_note": "Shape limits for the designer, in millimetres and degrees. The editor keeps to them silently (no warnings). Values come from PROJEKTS.md (J1-J10); production ones are still to be checked by Ēriks.",
+  "heightMm": { "min": 20, "max": 300 },
+  "depthMm": { "min": 20, "max": 300 },
+  "minDetailMm": 1,
+  "minRadiusConvexMm": 3,
+  "minRadiusConcaveMm": 2,
+  "minOuterAngleDeg": 70,
+  "minThicknessMm": 8,
+  "minLipMm": 5.5,
+  "glue": { "wallPct": 33, "wallMinMm": 7, "ceilPct": 33, "ceilMinMm": 10 },
+  "led": { "gapPct": 20, "gapMinMm": 40, "gapMaxMm": 200, "gluePctMin": 40, "gluePctStart": 67, "ledgeMm": 30 },
+  "curtain": { "topGluePctMin": 60, "wallDistanceMm": 120, "slantMinSavingPct": 15 },
+  "pieceLengthMm": 1200
+}
